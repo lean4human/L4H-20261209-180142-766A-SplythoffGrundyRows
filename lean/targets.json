@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180142-766A-SplythoffGrundyRows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G(x,y)$ be the Sprague–Grundy value of Splythoff Nim with piles of sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$. Does each row and each column of the table $(G(x,y))_{x,y\\in\\mathbb{N}_0}$ contain every value $g\\in\\mathbb{N}_0$ exactly once? Equivalently, for all $x,g\\in\\mathbb{N}_0$ there is a unique $y\\in\\mathbb{N}_0$ with $G(x,y)=g$, and for all $y,g\\in\\mathbb{N}_0$ there is a unique $x\\in\\mathbb{N}_0$ with $G(x,y)=g$.",
+          "title": "Splythoff Nim Sprague–Grundy values in rows and columns",
+          "value": "With either pile size fixed, the claim identifies the Sprague–Grundy values obtained by varying the other pile as a permutation of the nonnegative integers."
+        },
+        "zh": {
+          "statement": "设 $G(x,y)$ 为 Splythoff Nim 在两堆大小为 $x,y\\in\\mathbb{N}_0$ 时的 Sprague–Grundy 值，其中 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$。在表 $(G(x,y))_{x,y\\in\\mathbb{N}_0}$ 的每一行和每一列中，每个值 $g\\in\\mathbb{N}_0$ 是否恰好出现一次？等价地，对任意 $x,g\\in\\mathbb{N}_0$，是否存在唯一的 $y\\in\\mathbb{N}_0$ 使 $G(x,y)=g$，并且对任意 $y,g\\in\\mathbb{N}_0$，是否存在唯一的 $x\\in\\mathbb{N}_0$ 使 $G(x,y)=g$？",
+          "title": "Splythoff Nim 各行各列的 Sprague–Grundy 值",
+          "value": "固定任意一堆的大小后，命题断言随另一堆大小变化得到的 Sprague–Grundy 值构成非负整数的一个排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §9, printed p. 16, the paragraph beginning “For Splythoff Nim, it appears”.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Rust pose the row and column question in §9. The cited TrureTuring declaration proves unique occurrence for every natural value in each row and column.",
+        "revision": "e659cf520fc1929327512d58e3bb169a2641d31d",
+        "sha256": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063"
+      },
+      "state": "preparing",
+      "target_digest": "7baa45893c19f95a062b8cf740e725f637463e0f8d4aefd77b6025a2d4216c59"
+    }
+  }
 }
