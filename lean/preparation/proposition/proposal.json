@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G(x,y)$ be the Sprague–Grundy value of Splythoff Nim with piles of sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$.",
+      "id": "position-domain",
+      "lean_fragment": "noncomputable def SplythoffGrundyRows.grundy (x y : ℕ) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Play is normal, and either pile may be empty. A player may remove a positive number of counters from one pile",
+      "id": "normal-play-and-single-moves",
+      "lean_fragment": "  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or the same positive number from both piles.",
+      "id": "equal-double-move",
+      "lean_fragment": "  (∃ k, 1 ≤ k ∧ k ≤ min p.1 p.2 ∧ q = (p.1 - k, p.2 - k)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When such a double move empties the smaller pile and leaves counters in the larger pile, the player may split the remainder into two piles as part of the move. In the ordered-coordinate table the split is encoded by $\\min(x,y)>0$ and $u+v=\\max(x,y)-\\min(x,y)$ for the resulting position $(u,v)$. A zero part in this encoding represents the unordered position already reached by the ordinary double move.",
+      "id": "reflected-split-move",
+      "lean_fragment": "  (1 ≤ min p.1 p.2 ∧ q.1 + q.2 = max p.1 p.2 - min p.1 p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $G$ is the least nonnegative integer absent from the values of the legal options, so $G(0,0)=0$.",
+      "id": "grundy-recursion",
+      "lean_fragment": "  exact SplythoffGrundyRows.mex (((SplythoffGrundyRows.followers (x, y)).attach.toList.map\n    (fun q => SplythoffGrundyRows.grundy q.val.1 q.val.2)).toFinset)\ntermination_by x + y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all $x,g\\in\\mathbb{N}_0$ there is a unique $y\\in\\mathbb{N}_0$ with $G(x,y)=g$",
+      "id": "row-unique-occurrence",
+      "lean_fragment": "  (∀ x g : ℕ, ∃! y, SplythoffGrundyRows.grundy x y = g) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all $y,g\\in\\mathbb{N}_0$ there is a unique $x\\in\\mathbb{N}_0$ with $G(x,y)=g$",
+      "id": "column-unique-occurrence",
+      "lean_fragment": "  (∀ y g : ℕ, ∃! x, SplythoffGrundyRows.grundy x y = g)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e659cf520fc1929327512d58e3bb169a2641d31d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the normal-play table through a complete finite follower set and states the two unique-occurrence properties over all natural indices.",
+      "credit": "Robbert Fokkink and Dan Rust pose the question in Section 9 of their 2019 arXiv version. The fixed TrureTuring declaration supplies the affirmative formal proof.",
+      "motivation": "With one pile held fixed, the question asks whether varying the other pile lists all nonnegative Grundy values exactly once.",
+      "statement": "Let $G(x,y)$ be the Sprague–Grundy value of Splythoff Nim with piles of sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$. Does each row and each column of the table $(G(x,y))_{x,y\\in\\mathbb{N}_0}$ contain every value $g\\in\\mathbb{N}_0$ exactly once? Equivalently, for all $x,g\\in\\mathbb{N}_0$ there is a unique $y\\in\\mathbb{N}_0$ with $G(x,y)=g$, and for all $y,g\\in\\mathbb{N}_0$ there is a unique $x\\in\\mathbb{N}_0$ with $G(x,y)=g$.",
+      "title": "Splythoff Nim Sprague–Grundy values in rows and columns"
+    },
+    "zh": {
+      "contribution": "Lean 用完整的有限后继集定义正常玩法的格兰迪值，并分别表达固定行与固定列时每个值的唯一存在。",
+      "credit": "Robbert Fokkink 和 Dan Rust 在 2019 年预印本第九节提出该问题。固定提交中的 TrureTuring 声明给出肯定方向的形式化证明。",
+      "motivation": "固定任意一堆的大小后，考察另一堆变化时得到的格兰迪值是否构成所有非负整数的一个排列。",
+      "statement": "设 $G(x,y)$ 为 Splythoff Nim 在两堆大小为 $x,y\\in\\mathbb{N}_0$ 时的 Sprague–Grundy 值，其中 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$。在表 $(G(x,y))_{x,y\\in\\mathbb{N}_0}$ 的每一行和每一列中，每个值 $g\\in\\mathbb{N}_0$ 是否恰好出现一次？等价地，对任意 $x,g\\in\\mathbb{N}_0$，是否存在唯一的 $y\\in\\mathbb{N}_0$ 使 $G(x,y)=g$，并且对任意 $y,g\\in\\mathbb{N}_0$，是否存在唯一的 $x\\in\\mathbb{N}_0$ 使 $G(x,y)=g$？",
+      "title": "Splythoff Nim 各行各列的 Sprague–Grundy 值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180142-766A-SplythoffGrundyRows",
+  "review_scope": {
+    "boundary_cases": "The split rule requires a positive minimum. A zero split part projects to the ordinary double outcome, and equal positive piles have only the already legal zero-sum outcome.",
+    "correspondence": {
+      "conclusion": "Each fixed natural row and each fixed natural column contains each natural Grundy value at a unique coordinate in the other axis.",
+      "correspondence": "The two conjuncts reproduce the existence and uniqueness claims with the same ordered pair and with natural row, column and value variables.",
+      "definitions": "Sections 1 and 2 give the single, equal double and additional split moves. Section 3 gives the remaining pile difference and the least-excluded-value convention.",
+      "hypotheses": "The game is played normally with two finite piles, either of which may have size zero. Double removals and the removal before a split use positive amounts.",
+      "reviewer": "site-review-PbiBJbYPxx2LhMNiegDxS0ZeFhfuBXKMz1mlu2DRl0M",
+      "scope": "The target concerns Section 9’s first Splythoff claim on rows and columns. The reflected-diagonal question and the Section 10 questions have separate statements.",
+      "source_statement": "Section 9, printed page 16 of arXiv:1904.08339v2, asks whether every row or column contains each Sprague–Grundy value once and no more."
+    },
+    "dependencies": "The target defines the game, its bounded follower set and the mex recursion on the sum of the piles using Mathlib. The solution separately cites the pinned TrureTuring declaration.",
+    "domains": "Lean Nat includes zero for both pile sizes, for row and column indices, for split parts and for Grundy values.",
+    "nonvacuity": "The domain contains all points on both coordinate axes. At (0,0) the follower set is empty and the Grundy value is zero.",
+    "preparer": "site-publication-e659cf520fc1929327512d58e3bb169a2641d31d",
+    "reviewer": "site-review-PbiBJbYPxx2LhMNiegDxS0ZeFhfuBXKMz1mlu2DRl0M",
+    "source_sha256": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063",
+    "target_digest": "7baa45893c19f95a062b8cf740e725f637463e0f8d4aefd77b6025a2d4216c59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §9, printed p. 16, the paragraph beginning “For Splythoff Nim, it appears”.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Rust pose the row and column question in §9. The cited TrureTuring declaration proves unique occurrence for every natural value in each row and column.",
+    "revision": "e659cf520fc1929327512d58e3bb169a2641d31d",
+    "sha256": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063"
+  },
+  "source_digest": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063",
+  "sources": {
+    "README.md": {
+      "sha256": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.BigOperators.Group.List\nimport Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Tactic.SplitIfs\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\n\n/-- The two single moves, the equal double move, and the reflected split. -/\ndef SplythoffGrundyRows.move (p q : (ℕ × ℕ)) : Prop :=\n  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  (∃ k, 1 ≤ k ∧ k ≤ min p.1 p.2 ∧ q = (p.1 - k, p.2 - k)) ∨\n  (1 ≤ min p.1 p.2 ∧ q.1 + q.2 = max p.1 p.2 - min p.1 p.2)\n\n/-- Every legal option has both coordinates at most the larger initial pile. -/\nnoncomputable def SplythoffGrundyRows.followers (p : (ℕ × ℕ)) : Finset (ℕ × ℕ) := by\n  classical\n  exact (Finset.range (max p.1 p.2 + 1)).product (Finset.range (max p.1 p.2 + 1)) |>.filter (SplythoffGrundyRows.move p)\n\nprivate theorem SplythoffGrundyRows.moveDecreases (p q : (ℕ × ℕ))\n    (h : SplythoffGrundyRows.move p q) : q.1 + q.2 < p.1 + p.2 := by\n  rcases h with h | h | h | h\n  · omega\n  · omega\n  · rcases h with ⟨k, hk, hkm, rfl⟩\n    omega\n  · omega\n\nprivate def SplythoffGrundyRows.missingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- The least natural number absent from a finite set. -/\ndef SplythoffGrundyRows.mex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (SplythoffGrundyRows.missingNonempty s)\n\n/-- The Sprague–Grundy value of the position with ordered pile sizes `x` and `y`. -/\nnoncomputable def SplythoffGrundyRows.grundy (x y : ℕ) : ℕ := by\n  classical\n  exact SplythoffGrundyRows.mex (((SplythoffGrundyRows.followers (x, y)).attach.toList.map\n    (fun q => SplythoffGrundyRows.grundy q.val.1 q.val.2)).toFinset)\ntermination_by x + y\ndecreasing_by\n  classical\n  exact SplythoffGrundyRows.moveDecreases (x, y) q.val ((Finset.mem_filter.mp q.property).2)\n\n/-- Every row and every column contains each Sprague–Grundy value exactly once. -/\ndef wishpool_target_prop : Prop :=\n  (∀ x g : ℕ, ∃! y, SplythoffGrundyRows.grundy x y = g) ∧\n  (∀ y g : ℕ, ∃! x, SplythoffGrundyRows.grundy x y = g)\n",
+    "state": "preparing",
+    "target_digest": "7baa45893c19f95a062b8cf740e725f637463e0f8d4aefd77b6025a2d4216c59"
+  },
+  "target_id": "proposition"
+}
