@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes both axes, the equal-pile diagonal, and the terminal point (0,0).",
+      "clause": "position-domain",
+      "conclusion": "The displayed G maps precisely the natural coordinate pairs to natural Grundy values.",
+      "definitions": "The ordered pair stores the sizes of two piles and gives the two coordinates of the infinite table.",
+      "dependencies": "The domain is encoded by Lean Nat, and the value is supplied by the finite-follower mex recursion.",
+      "hypotheses": "The game uses finite piles and normal play. The initial sizes may be equal or zero.",
+      "nonvacuity": "The terminal point and each single nonempty pile are positions in the audited domain.",
+      "quantifiers": "Both pile sizes are arbitrary nonnegative integers, and the value function has natural codomain.",
+      "scope_and_credit": "Section 3 describes sorted pile sizes. Section 9 uses the full table of ordered coordinate representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive pile can become empty in one move, and the empty pile has no smaller natural size.",
+      "clause": "normal-play-and-single-moves",
+      "conclusion": "The first two disjuncts list all single moves, and the mex recursion models the normal-play value.",
+      "definitions": "A single move decreases one pile by a positive amount and keeps the other pile unchanged.",
+      "dependencies": "Strict decrease of a coordinate decreases the sum, and each coordinate stays in the follower rectangle.",
+      "hypotheses": "The pile being reduced must contain at least one counter, as implied by strict decrease on naturals.",
+      "nonvacuity": "From (0,1), reducing the second pile to zero meets the second disjunct and reaches the terminal position.",
+      "quantifiers": "Both strict-reduction alternatives range over arbitrary natural source and successor coordinates.",
+      "scope_and_credit": "Fokkink and Rust retain the standard Wythoff single moves and normal-play convention in Splythoff Nim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero pile forbids the move. Removing the minimum is allowed and may empty both piles.",
+      "clause": "equal-double-move",
+      "conclusion": "Every legal ordinary double move is represented by its removal amount and the corresponding successor pair.",
+      "definitions": "The resulting ordered pair subtracts the same k from each of the two initial pile sizes.",
+      "dependencies": "The strict decrease in the total is twice the positive removal, and both resulting sizes stay within the finite rectangle.",
+      "hypotheses": "The bound from one to the minimum of the initial sizes ensures a positive legal removal with no underflow.",
+      "nonvacuity": "The position (1,1) has the ordinary double option (0,0), witnessed by choosing k equal to one.",
+      "quantifiers": "A legal double move has an existential natural number k used as the removal from both piles.",
+      "scope_and_credit": "This is the ordinary Wythoff equal-removal move carried forward in the authors’ definition in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one starting pile is empty the split is excluded. Equal positive piles yield only the ordinary double outcome (0,0).",
+      "clause": "reflected-split-move",
+      "conclusion": "Each pair of positive parts with the required sum is a genuine split. Zero parts project to the ordinary double successor.",
+      "definitions": "Emptying the smaller pile by equal removals leaves the difference of the original pile sizes to distribute.",
+      "dependencies": "The move rule is invariant under simultaneous pile exchange. Duplicate unordered successors contribute the same value to mex.",
+      "hypotheses": "The minimum is at least one, so clearing the smaller pile uses a positive simultaneous removal.",
+      "nonvacuity": "The paper’s move from (4,7) to (1,2) satisfies the positive-minimum and target-sum conditions.",
+      "quantifiers": "The successor ranges over natural ordered pairs, so both allocations of distinct split sizes are represented.",
+      "scope_and_credit": "The split is the additional Splythoff move in Section 2. The ordered table retains the Section 3 unordered game values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty follower set at (0,0) has mex zero. Duplicate successor values yield a single element of the finite set.",
+      "clause": "grundy-recursion",
+      "conclusion": "The recursion gives the normal-play Sprague–Grundy value at every position, including zero at the terminal position.",
+      "definitions": "The bounded rectangle is filtered by the move relation. The mex is the minimum missing natural in the range up to the set cardinality.",
+      "dependencies": "Finite sets enumerate the followers and well-founded recursion on the pile sum supplies their Grundy values.",
+      "hypotheses": "Every legal move strictly decreases the pile sum. Each legal follower coordinate is bounded by the initial maximum.",
+      "nonvacuity": "The finite range contains one more natural than the cardinality of the input set, so a missing value exists even for an empty set.",
+      "quantifiers": "For each position the recursion takes the set of natural values at every legal follower.",
+      "scope_and_credit": "Section 9 discusses the game values. Section 3 supplies the game rules and the minimum-excluded-value convention for its separate losing-position construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero and value zero are included, as are columns of arbitrary natural index.",
+      "clause": "row-unique-occurrence",
+      "conclusion": "Unique existence gives both occurrence and at most one occurrence of the chosen value in the fixed row.",
+      "definitions": "The cell is the value of the position with row pile x and column pile y under the defined rules.",
+      "dependencies": "The proposition uses the ordered-pair Grundy recursion, with the first conjunct expressing row bijectivity.",
+      "hypotheses": "There is no additional premise on the chosen row or value, and the statement applies to the entire infinite row.",
+      "nonvacuity": "The selected pair x equal to zero and g equal to zero has the terminal cell at column zero as a witness.",
+      "quantifiers": "For every natural row x and every natural g there is exactly one natural column y.",
+      "scope_and_credit": "Fokkink and Rust explicitly leave the row assertion open in the cited paragraph. The pinned TrureTuring declaration proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero and the Grundy value zero are part of the same universal quantification.",
+      "clause": "column-unique-occurrence",
+      "conclusion": "Unique existence gives occurrence and uniqueness for the chosen value with the second pile held fixed.",
+      "definitions": "The value function uses x as its first argument and y as its second argument throughout.",
+      "dependencies": "The second conjunct directly asserts column bijectivity for the same Grundy function as the row conjunct.",
+      "hypotheses": "There is no additional premise on the selected column or value, and the column has unbounded natural indices.",
+      "nonvacuity": "The selected pair y equal to zero and g equal to zero has the terminal cell at row zero as a witness.",
+      "quantifiers": "For every natural column y and every natural g there is exactly one natural row x.",
+      "scope_and_credit": "The phrase every row or column applies to either kind of slice. TrureTuring proves the second conjunct using pile symmetry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91de319715535c6785e5c08565b318196e029abe4697900be29999dd3b050e70",
+  "repository": "lean4human/L4H-20261209-180142-766A-SplythoffGrundyRows",
+  "reviewer_operation": "site-review-PbiBJbYPxx2LhMNiegDxS0ZeFhfuBXKMz1mlu2DRl0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two universal unique-existence conjuncts exhaust the row and column assertion in Section 9, printed page 16. The natural domains include zero and the legal successor rules are those of Sections 1 to 3. For sorted source sizes a ≤ b, a split removes a positive a from both piles and redistributes b − a. The ordered encoding projects to the same unordered successor set under pile exchange, including duplicate ordinary double outcomes at zero parts. The natural sum decreases in every move and the bounded filter includes every legal follower, so taking its value-set mex gives the normal-play Grundy function. The independent reflected-diagonal coverage remark on page 17 and the game-construction and step-code questions in Sections 8 and 10 have separate coordinates.",
+  "source_digest": "e56f8de74ed37e4b4bd74ace93fc0a374c6b9cfffa9a44e1d776c1f4d64e8063",
+  "target_id": "proposition"
+}
